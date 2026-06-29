@@ -1,0 +1,22 @@
+<div class="bg-[#c0d5d6] rounded-lg shadow-md overflow-hidden hover:shadow-xl transition flex flex-col h-80">
+  <div class="h-1/2">
+    <img src="{{ url_for('static', filename=destino.imagen) }}" 
+         alt="{{ destino.destino }}" 
+         class="w-full h-full object-cover">
+  </div>
+
+  <div class="h-1/2 p-4 flex flex-col justify-between">
+    <div>
+      <h3 class="text-lg font-semibold text-gray-900">{{ destino.destino }}</h3>
+      <p class="text-gray-600">{{ destino.descripcion }}</p>
+      <p class="text-blue-600 font-bold mt-2">Desde USD {{ destino.precio }}</p>
+    </div>
+
+    <div class="flex justify-end mt-2">
+      <a href="{{ url_for('destinos.destino', slug=destino.slug) }}"
+         class="text-[#083a4f] font-semibold hover:underline">
+        Ver más →
+      </a>
+    </div>
+  </div>
+</div>

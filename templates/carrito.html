@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Carrito{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto my-8">
+    <h1 class="text-2xl font-bold text-[#083a4f] mb-6 text-center">Carrito</h1>
+
+    {% if vuelos %}
+        <div class="space-y-4">
+            {% for vuelo in vuelos %}
+                {% include "components/item_carrito.html" %}
+            {% endfor %}
+        </div>
+
+        <div class="mt-6 flex justify-end">
+            <a href="{{ url_for('carrito.vaciar') }}"
+                class="bg-gray-700 text-white px-4 py-2 rounded hover:bg-gray-800">
+                Vaciar carrito
+            </a>
+        </div>
+    {% else %}
+        <p class="text-center text-gray-600">No hay vuelos en el carrito.</p>
+        <p class="text-center mt-2">
+            <a href="{{ url_for('index') }}" class="text-blue-500 hover:underline">
+                Volver a la página de inicio
+            </a>
+        </p>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Editar Destino{% endblock %}
+
+{% block content %}
+<section class="bg-[#e5e1dd] min-h-screen flex items-center justify-center">
+    <div class="bg-white shadow-lg rounded-lg p-8 w-full max-w-lg">
+        <h2 class="text-2xl font-bold mb-6 text-center">Editar Destino</h2>
+        <form action="{{ url_for('destinos.editar_destino', id=vuelo.id) }}" method="post" class="space-y-4 " enctype="multipart/form-data">
+            
+            <div>
+                <label class="block text-gray-700">Destino</label>
+                <input type="text" name="destino" value="{{ vuelo.destino }}" class="w-full border rounded px-3 py-2" required>
+            </div>
+
+            <div>
+                <label class="block text-gray-700">Origen</label>
+                <input type="text" name="origen" value="{{ vuelo.origen }}" class="w-full border rounded px-3 py-2" required>
+            </div>
+
+            <div>
+                <label class="block text-gray-700">Fecha</label>
+                <input type="date" name="fecha" value="{{ vuelo.fecha }}" class="w-full border rounded px-3 py-2" required>
+            </div>
+
+            <div>
+                <label class="block text-gray-700">Precio (USD)</label>
+                <input type="number" name="precio" value="{{ vuelo.precio }}" class="w-full border rounded px-3 py-2" required>
+            </div>
+
+            <div>
+                <label class="block text-gray-700">Descripción</label>
+                <textarea name="descripcion" class="w-full border rounded px-3 py-2" required>{{ vuelo.descripcion }}</textarea>
+            </div>
+
+            <div>
+                <label class="block text-gray-700">Imagen</label>
+                <input type="file" name="imagen" class="w-full border rounded px-3 py-2">
+                {% if vuelo.imagen %}
+                <p class="text-sm text-gray-500 mt-1">Imagen actual: {{ vuelo.imagen }}</p>
+                {% endif %}
+            </div>
+
+            <div class="flex justify-between mt-6">
+                <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded">Guardar cambios</button>
+                <a href="{{ url_for('admin.admin', tab='destinos') }}" class="bg-gray-500 text-white px-4 py-2 rounded">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}

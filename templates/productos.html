@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Galería de Vuelos{% endblock %}
+
+{% block content %}
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6 p-6 w-[90%] mx-auto">
+    {% for vuelo in vuelos %}
+    <div class="bg-[#c0d5d6] rounded-lg shadow-md overflow-hidden hover:shadow-xl transition flex flex-col h-80">
+        <div class="h-1/2">
+            <a href="{{ url_for('destinos.destino', slug=vuelo.slug) }}">
+                <img src="{{ url_for('static', filename=vuelo.imagen) }}" 
+                     alt="{{ vuelo.destino }}" 
+                     class="w-full h-full object-cover">
+            </a>
+        </div>
+
+        <div class="h-1/2 p-4 flex flex-col justify-between">
+            <div>
+                <h3 class="text-lg font-semibold text-gray-900">{{ vuelo.destino }}</h3>
+                <p class="text-gray-700">Origen: {{ vuelo.origen }}</p>
+                <p class="text-gray-700">Fecha: {{ vuelo.fecha }}</p>
+            </div>
+
+            <div class="flex justify-between items-center mt-2">
+                <h4 class="text-lg font-bold text-gray-900">
+                    ${{ vuelo.precio }}
+                </h4>
+
+                {% if session.get('usuario') %}
+                    {% if vuelo.id in session.get("carrito", []) %}
+                        <span class="px-4 py-2 bg-gray-700 text-gray-500 rounded-xl">
+                            Agregado al carrito
+                        </span>
+                    {% else %}
+                        <a href="{{ url_for('carrito.agregar', vuelo_id=vuelo.id, next=request.path) }}"
+                        class="px-6 py-2 bg-[#407e8c] text-white rounded-xl hover:bg-[#083a4f]">
+                        Agregar al carrito
+                        </a>
+                    {% endif %}
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</section>
+{% endblock %}

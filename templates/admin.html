@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Panel{% endblock %}
+
+{% block content %}
+    <section class="bg-[#e5e1dd] min-h-screen">
+        <div class="container mx-auto p-6 text-center mx-auto">
+
+            <div class="flex space-x-4 border-b justify-center">
+                <button class="tab-btn py-2 px-4" data-tab="usuarios">Usuarios</button>
+                <button class="tab-btn py-2 px-4" data-tab="destinos">Destinos</button>
+                <button class="tab-btn py-2 px-4" data-tab="admins">Admins</button>
+            </div>
+
+            <div id="usuarios" class="tab-content hidden">
+                <div class="grid grid-cols-3 gap-4">
+                    {% for u in usuarios %}
+                    <div class="bg-white p-4 rounded shadow">
+                        <p class="font-semibold">{{ u.nombre }}</p>
+                        <p class="text-gray-600">{{ u.email }}</p>
+
+                        <div class="flex space-x-2 mt-3 justify-center">
+                            <form action="{{ url_for('admin.editar_usuario', id=u.id) }}" method="get">
+                                <button class="bg-blue-500 text-white px-3 py-1 rounded">Editar</button>
+                            </form>
+                            <form action="{{ url_for('admin.eliminar_usuario', id=u.id) }}" method="post">
+                                <button class="bg-red-500 text-white px-3 py-1 rounded">Eliminar</button>
+                            </form>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <div class="mt-6">
+                    <form action="{{ url_for('admin.nuevo_usuario') }}" method="get">
+                        <button class="bg-green-500 text-white px-4 py-2 rounded">Agregar Usuario</button>
+                    </form>
+                </div>
+            </div>
+
+            <div id="destinos" class="tab-content hidden">
+                <div class="grid grid-cols-2 gap-4 rounded-lg">
+                    {% for v in vuelos %}
+                    <div class="relative bg-cover bg-center rounded shadow p-4"
+                        style="background-image: url('{{ url_for('static', filename=v.imagen) }}');">
+                        
+                        <div class="absolute inset-0 bg-[#083a4f] bg-opacity-70 rounded"></div>
+
+                        <div class="relative">
+                            <p class="font-semibold text-[#e5e1dd]">{{ v.destino }}</p>
+                            <p class="text-[#c0d5d6]">Origen: {{ v.origen }}</p>
+                            <p class="text-[#c0d5d6]">Fecha: {{ v.fecha }}</p>
+                            <p class="text-[#c0d5d6]">Precio: USD {{ v.precio }}</p>
+
+                            <div class="flex space-x-2 mt-3 justify-center">
+                                <form action="{{ url_for('destinos.editar_destino', id=v.id) }}" method="get">
+                                    <button class="bg-blue-500 text-white px-3 py-1 rounded">Editar</button>
+                                </form>
+                                <form action="{{ url_for('destinos.eliminar_destino', id=v.id) }}" method="post">
+                                    <button class="bg-red-500 text-white px-3 py-1 rounded">Eliminar</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <div class="mt-6">
+                    <form action="{{ url_for('destinos.nuevo_destino') }}" method="get">
+                        <button class="bg-green-500 text-white px-4 py-2 rounded">Agregar Destino</button>
+                    </form>
+                </div>
+            </div>
+
+
+            <div id="admins" class="tab-content hidden">
+                <div class="grid grid-cols-3 gap-4">
+                    {% for a in admins %}
+                    <div class="bg-white p-4 rounded shadow">
+                        <p class="font-semibold">{{ a.nombre }}</p>
+                        <p class="text-gray-600">{{ a.email }}</p>
+
+                        <div class="flex space-x-2 mt-3 justify-center">
+                            <form action="{{ url_for('admin.editar_admin', id=a.id) }}" method="get">
+                                <button class="bg-blue-500 text-white px-3 py-1 rounded">Editar</button>
+                            </form>
+                            <form action="{{ url_for('admin.eliminar_admin', id=a.id) }}" method="post">
+                                <button class="bg-red-500 text-white px-3 py-1 rounded">Eliminar</button>
+                            </form>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                {% if error %}
+                    <div class="text-red-600 text-sm font-semibold mb-2">
+                        {{ error }}
+                    </div>
+                 {% endif %}
+
+                <div class="mt-6">
+                    <form action="{{ url_for('admin.nuevo_admin') }}" method="get">
+                        <button class="bg-green-500 text-white px-4 py-2 rounded">Agregar Admin</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const buttons = document.querySelectorAll('.tab-btn');
+        const contents = document.querySelectorAll('.tab-content');
+
+        buttons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                contents.forEach(c => c.classList.add('hidden'));
+                document.getElementById(btn.dataset.tab).classList.remove('hidden');
+
+                buttons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+            });
+        });
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const params = new URLSearchParams(window.location.search);
+            const tab = params.get('tab') || 'destinos';
+
+            contents.forEach(c => c.classList.add('hidden'));
+            document.getElementById(tab).classList.remove('hidden');
+
+            buttons.forEach(b => b.classList.remove('active'));
+            document.querySelector(`[data-tab="${tab}"]`).classList.add('active');
+        });
+    </script>
+
+{% endblock %}

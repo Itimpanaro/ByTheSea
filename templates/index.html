@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Inicio{% endblock %}
+{% block content %}
+<section class="mx-auto pt-5">
+    <div id="carousel" class="relative w-full" data-carousel="slide">
+        <div class="relative h-56 md:h-96 overflow-hidden rounded-lg">
+            {% for vuelo in destinos %}
+            <div class="{% if loop.first %}block{% else %}hidden{% endif %} duration-700 ease-in-out" 
+                 data-carousel-item {% if loop.first %}data-carousel-item="active"{% endif %}>
+                
+                <a href="{{ url_for('destinos.destino', slug=vuelo.slug) }}" 
+                   class="relative w-[90%] h-full px-[10%] mx-auto rounded-lg overflow-hidden block">
+                    <img src="{{ url_for('static', filename=vuelo.imagen) }}" alt="{{ vuelo.destino }}" 
+                         class="absolute inset-0 w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#083a4f]/70 to-transparent"></div>
+                    <div class="absolute bottom-6 left-8 z-10 p-4">
+                        <h2 class="text-[#e5e1dd] text-4xl md:text-6xl font-bold drop-shadow-lg">
+                            {{ vuelo.destino }}
+                        </h2>
+                    </div>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+
+        <button type="button" class="absolute top-0 left-0 z-30 flex items-center justify-center h-full px-4 cursor-pointer group focus:outline-none" data-carousel-prev>
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#407e8c] group-hover:bg-black/50">
+                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                </svg>
+            </span>
+        </button>
+        <button type="button" class="absolute top-0 right-0 z-30 flex items-center justify-center h-full px-4 cursor-pointer group focus:outline-none" data-carousel-next>
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#407e8c] group-hover:bg-black/50">
+                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+            </span>
+        </button>
+    </div>
+</section>
+
+{% include "components/iconos.html" %}
+
+<section class="my-8 pb-6 w-[90%] mx-auto">
+    <h2 class="text-2xl font-bold mb-4 text-center text-[#083a4f]">Destinos destacados</h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {% for destino in destinos %}
+            {% include "components/tarjeta.html" %}
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

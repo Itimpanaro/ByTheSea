@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Nuevo Destino{% endblock %}
+
+{% block content %}
+<section class="bg-[#e5e1dd] min-h-screen flex items-center justify-center">
+    <div class="bg-white shadow-lg rounded-lg p-8 w-full max-w-lg">
+        <h2 class="text-2xl font-bold mb-6 text-center">Agregar Nuevo Destino</h2>
+        <form action="{{ url_for('destinos.nuevo_destino') }}" method="post" class="space-y-4" enctype="multipart/form-data">
+            <div>
+                <label class="block text-gray-700">Destino</label>
+                <input type="text" name="destino" class="w-full border rounded px-3 py-2"
+                       value="{{ form.destino if form else '' }}" required>
+            </div>
+
+            <div>
+                <label class="block text-gray-700">Origen</label>
+                <input type="text" name="origen" class="w-full border rounded px-3 py-2"
+                       value="{{ form.origen if form else '' }}" required>
+            </div>
+
+            <div>
+                <label class="block text-gray-700">Fecha</label>
+                <input type="date" name="fecha" class="w-full border rounded px-3 py-2"
+                       value="{{ form.fecha if form else '' }}" required>
+            </div>
+
+            <div>
+                <label class="block text-gray-700">Precio (USD)</label>
+                <input type="number" name="precio" class="w-full border rounded px-3 py-2"
+                       value="{{ form.precio if form else '' }}" required>
+            </div>
+
+            <div>
+                <label class="block text-gray-700">Descripción</label>
+                <textarea name="descripcion" class="w-full border rounded px-3 py-2" required>{{ form.descripcion if form else '' }}</textarea>
+            </div>
+            
+            <div>
+                <label class="block text-gray-700">Imagen</label>
+                <input type="file" name="imagen" class="w-full border rounded px-3 py-2" accept="image/*">
+            </div>
+            {% if error %}
+                <p class="text-red-600 mt-2">{{ error }}</p>
+            {% endif %}
+
+            <div class="flex justify-between mt-6">
+                <button type="submit" class="bg-green-600 text-white px-4 py-2 rounded">Agregar</button>
+                <a href="{{ url_for('admin.admin', tab='destinos') }}" class="bg-gray-500 text-white px-4 py-2 rounded">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}
