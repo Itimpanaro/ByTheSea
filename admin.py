@@ -59,7 +59,8 @@ def nuevo_usuario():
     if request.method == 'POST':
         nombre = request.form['nombre']
         email = request.form['email']
-        nuevo = Usuario(nombre=nombre, email=email, rol="cliente")
+        password = generate_password_hash(request.form['password'])
+        nuevo = Usuario(nombre=nombre, email=email, rol="cliente", password=password)
         db.session.add(nuevo)
         db.session.commit()
         return redirect(url_for('admin.admin', tab='usuarios'))
@@ -72,6 +73,8 @@ def editar_usuario(id):
     if request.method == 'POST':
         usuario.nombre = request.form['nombre']
         usuario.email = request.form['email']
+        if request.form['password']:
+            usuario.password = generate_password_hash(request.form['password'])
         db.session.commit()
         return redirect(url_for('admin.admin', tab='usuarios'))
     return render_template('editar_usuario.html', usuario=usuario)
